@@ -2,18 +2,23 @@ package tests;
 
 import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.Selenide;
+import com.codeborne.selenide.junit5.ScreenShooterExtension;
 import com.codeborne.selenide.logevents.SelenideLogger;
 import io.qameta.allure.selenide.AllureSelenide;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.selenide.videorecorder.junit5.VideoRecorderExtension;
 
+@ExtendWith({ScreenShooterExtension.class})
 public class TestBase {
     @BeforeAll
     static void browserConfigurations(){
         Configuration.baseUrl = "https://demoqa.com";
         Configuration.pageLoadStrategy = "eager";
         Configuration.browserSize = "1920x1080";
+        // Configuration.recordVideo = true;
 
         ChromeOptions options = new ChromeOptions();
         options.addArguments("--incognito");
@@ -40,6 +45,11 @@ public class TestBase {
                 .screenshots(true)
                 .savePageSource(true)
         );
+
+//        SelenideLogger.addListener("Screenrecorder", new SelenideScreenrecorder()
+//                .withVideoFolder("build/videos") // optional - default folder
+//                .withRecorderMode(SelenideScreenrecorder.RecorderMode.ALL) // record all tests
+//        );
     }
 
     @AfterEach

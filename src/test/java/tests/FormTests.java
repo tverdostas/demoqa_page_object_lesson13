@@ -2,6 +2,7 @@ package tests;
 
 import com.codeborne.selenide.logevents.SelenideLogger;
 import io.qameta.allure.selenide.AllureSelenide;
+import org.selenide.videorecorder.core.Video;
 import tests.data.TestData;
 import org.junit.jupiter.api.Test;
 import pages.RegistrationPage;
@@ -12,8 +13,8 @@ public class FormTests extends TestBase {
 
     RegistrationPage registrationPage = new RegistrationPage();
 
-
     @Test
+    @Video
     void registrationFormAllFieldsTest() {
         SelenideLogger.addListener("allure", new AllureSelenide());
         TestData testData = new TestData();
